@@ -1,9 +1,11 @@
 mod constants;
 mod pairwise;
 mod merge;
+mod detect;
 
 pub use pairwise::pairwise_align;
 pub use merge::merge;
+pub use detect::merge_local;
 pub use constants::Profile;
 
 #[cfg(feature = "python")]
@@ -65,11 +67,44 @@ fn _merge(
     )
 }
 
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn _merge_local(
+    left_names: Vec<String>,
+    left_sequences: Vec<String>,
+    right_names: Vec<String>,
+    right_sequences: Vec<String>,
+    gap_open: f64,
+    gap_extend: f64,
+) -> (f64, String) {
+    let left = Profile {
+        names: left_names,
+        sequences: left_sequences
+            .into_iter()
+            .map(|s| s.chars().collect())
+            .collect(),
+    };
+
+    let right = Profile {
+        names: right_names,
+        sequences: right_sequences
+            .into_iter()
+            .map(|s| s.chars().collect())
+            .collect(),
+    };
+
+    let (best_score, potential) = merge_local(&left, &right, gap_open, gap_extend);
+
+    (best_score, potential)
+}
+
 #[cfg(feature = "python")]
 #[pymodule]
 fn buttle_rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(_align, m)?)?;
     m.add_function(wrap_pyfunction!(_merge, m)?)?;
+    m.add_function(wrap_pyfunction!(_merge_local, m)?)?;
     Ok(())
 }
 

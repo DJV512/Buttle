@@ -11,38 +11,43 @@ class Sequence:
 
 class Protein:
 
-    def __init__(self, name:str, sequence:str, allow_x=False):
+    def __init__(self, name:str, sequence:str, allow_sep=False):
         self.name = name
         self.sequence = sequence.upper()
-        self._validate_protein(allow_x = allow_x)
+        self._validate_protein(allow_sep = allow_sep)
 
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
 
-    def __len__(self):
+    def __repr__(self) -> str:
+        return f"Protein(name={self.name!r}, sequence={self.sequence!r})"
+
+
+    def __len__(self) -> str:
         return len(self.sequence)
 
 
-    def __eq__(self, other):
+    def __eq__(self, other) -> bool:
         if isinstance(other, Protein):
             return self.name == other.name and self.sequence == other.sequence 
 
 
-    def _validate_protein(self, allow_x):
+    def _validate_protein(self, allow_sep):
         '''
-        Only the normal 20 amino acids are allowed
+        Only the normal 20 amino acids and X (unknown) are allowed.
         
-        If allow_x is True, 'X' is also allowed.
+        If allow_sep is True, '|' is also allowed.
         
-        'X' is used as an alignment anchor in Multiple Sequence Alignment.
+        '|' is used as an alignment anchor in Multiple Sequence Alignment.
         '''
         if not self.sequence:
             raise ValueError("Empty sequence provided.")
         allowed_aas = set(btc.AMINO_ACIDS)
-        if allow_x:
-            allowed_aas.add("X")
+        allowed_aas.add("X")
+        if allow_sep:
+            allowed_aas.add("|")
         residues = set(self.sequence)
         if not residues.issubset(allowed_aas):
             raise ValueError(f"{self.sequence} is not a valid Protein sequence.")
@@ -52,7 +57,6 @@ class Protein:
         '''
         Calculates and returns its overall charge (at pH 7).
         '''
-
         charge = 0
         for aa in self.sequence:
             if aa in ["K", "R"]:
@@ -66,8 +70,10 @@ class Protein:
         '''
         Given a protein, calculates and returns its molecular weight.
         '''
-        self._validate_protein(allow_x=False)
+        self._validate_protein(allow_sep=False)
         weight = 18
+        if "X" in self.sequence:
+            raise ValueError("Cannot determine molecule weight for proteins with unknown amino acids.")
         for aa in self.sequence:
             weight += btc.MW[aa]
         return weight
@@ -77,7 +83,6 @@ class Protein:
         '''
         Given a protein sequence, calculates and returns the extinction coefficient, in cm-1/M.
         '''
-
         ec = 0
         for aa in self.sequence:
             if aa == "W":
@@ -93,7 +98,6 @@ class Protein:
         '''
         Given a protein sequence, finds all potential N-linked glycosylations sites, denoted by the motif N-X-S/T, where X is any amino acid except proline.
         '''
-
         sites = []
         length = len(self.sequence)
         for i, aa in enumerate(self.sequence):
@@ -115,20 +119,24 @@ class DNA:
         self._validate_dna(allow_n=allow_n)
 
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
+
+    def __repr__(self) -> str:
+        return f"DNA(name={self.name!r}, sequence={self.sequence!r})"
+
     
-    def __len__(self):
+    def __len__(self) -> str:
         return len(self.sequence)
 
 
-    def __eq__(self, other):
+    def __eq__(self, other) -> bool:
         if isinstance(other, DNA):
             return self.name == other.name and self.sequence == other.sequence 
 
 
-    def _validate_dna(self, allow_n):
+    def _validate_dna(self, allow_n) -> None:
         '''
         Only the normal 4 bases are allowed
         
@@ -148,7 +156,6 @@ class DNA:
         '''
         Returns the RNA transcription.
         '''
-
         rna = ""
         for base in self.sequence:
             if base == "A":
@@ -168,7 +175,6 @@ class DNA:
         '''
         Returns the protein translations in all three forward frames.
         '''
-
         # Initialize the three translations with empty strings.
         proteinf1 = ""
         proteinf2 = ""
@@ -208,7 +214,6 @@ class DNA:
         '''
         Returns the reverse complement DNA sequence.
         '''
-
         rev_comp_dna = ""
         rev_dna = self.sequence[::-1]
         for base in rev_dna:
@@ -230,10 +235,37 @@ class DNA:
         '''
         Returns information about the base contents.
         '''
-
         length = len(self)
         contents = Counter(self.sequence)
         at_content = 100 * (contents["A"] + contents["T"]) / length
         gc_content = 100 * (contents["G"] + contents["C"]) / length
         return length, contents, at_content, gc_content
-        
+
+
+class Antibody:
+
+    def __init__(self, name:str, heavy_chain:str, light_chain:str, isotype:str|None = None):
+        self.name = name
+        self.heavy_chain = Protein(name=f"{self.name} VH", sequence = heavy_chain.upper())
+        self.light_chain = Protein(name=f"{self.name} VL", sequence = light_chain.upper())
+        self.isotype = isotype
+
+
+    def __str__(self) -> str:
+        return f"mAb {self.name}{f", of isotype = {self.isotype}" if self.isotype is not None else ""}"
+
+
+    def __repr__(self) -> str:
+        return f"Antibody(name={self.name!r}, heavy_chain={self.heavy_chain.sequence!r}, light_chain={self.light_chain.sequence!r}{f", isotype={self.isotype!r}" if self.isotype is not None else ""})"
+    
+    
+    def __eq__(self, other:object) -> bool:
+        return isinstance(other, Antibody) and self.full_length == other.full_length
+
+
+    @property
+    def full_length(self) -> str:
+        '''
+        Returns a concatenation of the heavy and light sequences, separated by an "XX" spacer.
+        '''
+        return f"{self.heavy_chain.sequence}||{self.light_chain.sequence}"

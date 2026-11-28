@@ -2,7 +2,7 @@ lazy from collections import defaultdict
 lazy from itertools import combinations
 lazy from . import constants as btc
 lazy from .models import molecules as btm
-lazy from . import parsers as btp
+lazy from . import fasta as btf
 lazy from . import validation as btv
 lazy from . import buttle_rust as btrust
 
@@ -61,10 +61,10 @@ def identity(
         file:str
     ) -> dict[tuple[str,str], float]:
 
-    sequences = btp.parse_fasta(file)
+    sequences = btf.parse_fasta(file)
 
     if len(sequences) < 2:
-            raise ValueError("Identity requires at least two sequences.")
+        raise ValueError("Identity requires at least two sequences.")
     
     molecule_type = type(sequences[0]).__name__.lower()
     identities = {}

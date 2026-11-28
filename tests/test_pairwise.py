@@ -1,6 +1,6 @@
 import buttle.pairwise as btpa
 import buttle.models.molecules as btmm
-import buttle.parsers as btparse
+import buttle.fasta as btf
 import buttle.constants as btc
 from buttle import buttle_rust as btrust
 import pytest
@@ -209,7 +209,7 @@ def test_rust_matches_python_affine_gap():
 
 
 
-proteins = btparse.parse_fasta(str(Path(__file__).parent / "data" / "synthetic_proteins.fasta"), allow_x = True)
+proteins = btf.parse_fasta(str(Path(__file__).parent / "data" / "synthetic_proteins.fasta"))
 @pytest.mark.parametrize("protein1, protein2", list(combinations(proteins, 2)))
 def test_rust_matches_python_protein_parametrize(protein1, protein2):
     python1, python2 = btpa.pairwise_align(protein1, protein2)
@@ -220,7 +220,7 @@ def test_rust_matches_python_protein_parametrize(protein1, protein2):
     assert rust2 == "".join(python2)
 
 
-dna = btparse.parse_fasta(str(Path(__file__).parent / "data" / "synthetic_dna.fasta"), "dna")
+dna = btf.parse_fasta(str(Path(__file__).parent / "data" / "synthetic_dna.fasta"), "dna")
 @pytest.mark.parametrize("dna1, dna2", list(combinations(dna, 2)))
 def test_rust_matches_python_dna_parametrize(dna1, dna2):
     python1, python2 = btpa.pairwise_align(dna1, dna2)

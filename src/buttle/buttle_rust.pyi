@@ -44,3 +44,18 @@ def _merge(
     Returns a tuple of a list of sequence names, and a list of sequence alignments.
     '''
     ...
+
+
+def _merge_local(
+        left_names:list[str], 
+        left_sequences: list[str],
+        right_names:list[str],
+        right_sequences: list[str],
+        gap_open:float,
+        gap_extend:float,
+    ) -> tuple[float, str]: 
+    '''
+    Function for merging two Profiles, exclusively used for aligning an antibody reference profile (left) with a query sequence (right).
+    '''
+    ...
+        

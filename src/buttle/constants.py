@@ -34,7 +34,8 @@ TERMINAL_COLORS_PROTEIN = {
     "cons": PURPLE_TERM,
     "non-cons": RED_TERM,
     "gap": BLACK_TERM,
-    "white": WHITE_TERM
+    "white": WHITE_TERM,
+    "black": BLACK_TERM
 }
 
 # Styles for image output
@@ -62,7 +63,8 @@ PROTEIN_IMAGE_COLORS = {
     "cons": PURPLE,
     "non-cons": RED,
     "gap": BLACK,
-    "white": WHITE
+    "white": WHITE,
+    "black": BLACK
 }
 
 AMINO_ACIDS = "ACDEFGHIKLMNPQRSTVWY"
@@ -219,11 +221,11 @@ BLOSUM62 = {
 
 #Buttle augmented BLOSUM Comparison Table
 BUTTLE_COMPARE = deepcopy(BLOSUM62)
-BUTTLE_COMPARE["X"] = {}
-BUTTLE_COMPARE["X"]["X"] = 25
+BUTTLE_COMPARE["|"] = {}
+BUTTLE_COMPARE["|"]["|"] = 25
 for aa in AMINO_ACIDS:
-    BUTTLE_COMPARE["X"][aa] = -25
-    BUTTLE_COMPARE[aa]["X"] = -25
+    BUTTLE_COMPARE["|"][aa] = -25
+    BUTTLE_COMPARE[aa]["|"] = -25
 
 
 # Affine gap scoring for protein pairwise alignment
@@ -260,6 +262,12 @@ MAX_ALIGNMENT_CELLS_RUST = 10000000
 MAX_FASTA_MEGABYTES = 10
 MAX_FASTA_BYTES = MAX_FASTA_MEGABYTES * 1024 * 1024
 
+
+MYELOMA_FRAMESHIFTED_KAPPA = "DIVLTQSPASLAVSLGQRATISYRASKSVSTSGYSYMHWNQQKPGQPPRLLIYLVSNLESGVPARFSGSGSGTDFTLNIHPVEEEDAATYYCQHIRELTRSEGGPSWK"
+
+
+
+
 # Custom Help Text
 MY_HELP=f'''{BLUE_HELP}usage: {MAGENTA_HELP}buttle <command> [options]{RESET}
 
@@ -280,6 +288,7 @@ Command line utilities for DNA and protein sequence analysis.
     {GREEN_HELP}rcomp{RESET}          Return the reverse complement of a DNA sequence.
     {GREEN_HELP}gc{RESET}             Return information about the base content of a DNA sequence.
     {GREEN_HELP}dna_align{RESET}      Align two given DNA sequences.
+    {GREEN_HELP}msa{RESET}            Align multiple DNA sequences, provided in a FASTA file or a FASTA formmated string.
 
     {BLUE_HELP}Protein{RESET}
     {GREEN_HELP}charge{RESET}         Return the net charge of a protein sequence.
@@ -290,4 +299,8 @@ Command line utilities for DNA and protein sequence analysis.
     {GREEN_HELP}motifs{RESET}         Find regions of amino acid similarity between two protein sequences.
     {GREEN_HELP}protein_align{RESET}  Align two given protein sequences.
     {GREEN_HELP}msa{RESET}            Align multiple protein sequences, provided in a FASTA file or a FASTA formmated string.
+
+    {BLUE_HELP}Antibody{RESET}
+    {GREEN_HELP}detect{RESET}         Given a Sanger sequence read, returns the encoded Antibody sequence, if present.
+    {GREEN_HELP}germline{RESET}       Given the DNA or protein sequence of an antibody segment, reports the most likely germline gene.
     '''

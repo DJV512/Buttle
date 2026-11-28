@@ -1,4 +1,4 @@
-use crate::constants::BLOSUMX;
+use crate::constants::BLOSUM_ANCHOR;
 use crate::constants::aa_index;
 use crate::constants::Direction;
 use crate::constants::Molecule;
@@ -85,7 +85,15 @@ pub fn pairwise_align(seq1: &str, seq2: &str, molecule_type: &str) -> (String, S
         for j in 1..cols {
             
             let score = match molecule {
-                Molecule::Protein => BLOSUMX[aa_index(&s1[i..i+1])][aa_index(&s2[j..j+1])],
+                Molecule::Protein => {
+                    let aa1 = &s1[i..i+1];
+                    let aa2 = &s2[j..j+1];
+                    if aa1 == "X" || aa2 == "X" {
+                        0
+                    } else {
+                    BLOSUM_ANCHOR[aa_index(&aa1)][aa_index(&aa2)]
+                    }
+                }
                 Molecule::DNA => {
                     if &s1[i..i+1] == &s2[j..j+1] && &s1[i..i+1] != "N" {
                         8

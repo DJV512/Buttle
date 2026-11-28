@@ -1,6 +1,7 @@
-import buttle.parsers as btp
+import buttle.fasta as btf
 import buttle.models.molecules as btmm
 import pytest
+from hypothesis import given, Verbosity, settings, HealthCheck, strategies as st
 
 def test_fasta_reader_minimal_fasta(tmp_path):
     fasta = tmp_path / "test.fasta"
@@ -26,7 +27,7 @@ def test_fasta_reader_minimal_fasta(tmp_path):
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(str(fasta), "protein")
+    output = btf.parse_fasta(str(fasta), "protein")
     assert output == expected
 
 
@@ -59,7 +60,7 @@ def test_fasta_reader_blank_lines(tmp_path):
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
     
-    output = btp.parse_fasta(str(fasta), "protein")
+    output = btf.parse_fasta(str(fasta), "protein")
     assert output == expected
 
 
@@ -97,7 +98,7 @@ def test_fasta_reader_multiline(tmp_path):
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(str(fasta), "protein")
+    output = btf.parse_fasta(str(fasta), "protein")
     assert output == expected
 
 
@@ -139,7 +140,7 @@ def test_fasta_reader_stress_test(tmp_path):
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
     
-    output = btp.parse_fasta(str(fasta), "protein")
+    output = btf.parse_fasta(str(fasta), "protein")
     assert output == expected
 
 
@@ -153,7 +154,7 @@ def test_fasta_reader_one_sequence_allowed(tmp_path):
         "\n"
     )
 
-    output = btp.parse_fasta(str(fasta), "protein")
+    output = btf.parse_fasta(str(fasta), "protein")
     assert len(output) == 1
 
 
@@ -188,7 +189,7 @@ def test_fasta_reader_duplicate_names_rejected(tmp_path):
     )
 
     with pytest.raises(ValueError):
-        output = btp.parse_fasta(str(fasta))
+        output = btf.parse_fasta(str(fasta))
 
 
 def test_fasta_reader_works_with_dna(tmp_path):
@@ -215,7 +216,7 @@ def test_fasta_reader_works_with_dna(tmp_path):
         btmm.DNA(name='seq5', sequence='CGTACGTACGTCAGTACGTCAGTCGT')
     ]
 
-    output = btp.parse_fasta(str(fasta), "dna")
+    output = btf.parse_fasta(str(fasta), "dna")
     assert output == expected
 
 
@@ -232,7 +233,7 @@ def test_parse_fasta_string_works_with_proper_input():
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(fasta)
+    output = btf.parse_fasta(fasta)
     assert output == expected
 
 
@@ -240,40 +241,40 @@ def test_parse_sequences_rejects_regular_string():
     fasta = "WRSDPFMNCQWTIRCY"
 
     with pytest.raises(ValueError):
-        output = btp.parse_fasta(fasta)
+        output = btf.parse_fasta(fasta)
 
 
 def test_parse_sequences_rejects_missing_carrot():
     fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\nseq3\nGPVDREYFQMSKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
 
     with pytest.raises(ValueError):
-        output = btp.parse_fasta(fasta)
+        output = btf.parse_fasta(fasta)
 
 
 def test_parse_sequences_rejects_missing_sequence():
     fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\n>seq3\nGPVDREYFQMSKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
 
     with pytest.raises(ValueError):
-        output = btp.parse_fasta(fasta)
+        output = btf.parse_fasta(fasta)
 
 
 def test_parse_sequences_rejects_duplicate_names():
     fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQMSKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq2\nWRSDPFMNCQWTIRCY\n"
 
     with pytest.raises(ValueError):
-        output = btp.parse_fasta(fasta)
+        output = btf.parse_fasta(fasta)
 
 
 def test_parse_fasta_string_empty_input():
     with pytest.raises(ValueError, match="No sequences found"):
-        btp.parse_fasta("")
+        btf.parse_fasta("")
 
 
 def test_parse_fasta_stop_codon_error():
     fasta = ">seq1\nAPLPERDF*NMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQMSKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
 
     with pytest.raises(ValueError, match="Protein sequences contain stop codons."):
-        output = btp.parse_fasta(fasta, stop_action="error")
+        output = btf.parse_fasta(fasta, stop_action="error")
 
 
 
@@ -288,7 +289,7 @@ def test_parse_fasta_stop_codon_truncate():
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(fasta, stop_action="truncate")
+    output = btf.parse_fasta(fasta, stop_action="truncate")
     assert output == expected
 
 
@@ -302,7 +303,7 @@ def test_parse_fasta_stop_codon_exclude():
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(fasta, stop_action="exclude")
+    output = btf.parse_fasta(fasta, stop_action="exclude")
     assert output == expected
 
 
@@ -317,44 +318,44 @@ def test_parse_fasta_auto_detect_protein_without_x():
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(fasta)
+    output = btf.parse_fasta(fasta)
     assert output == expected
     
 
-def test_parse_fasta_auto_detect_protein_with_x():
-    fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQXSKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
+def test_parse_fasta_auto_detect_protein_with_sep():
+    fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQ|SKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
     
     expected = [
         btmm.Protein(name='seq1', sequence='APLPERDFGNMTREEWQ'), 
         btmm.Protein(name='seq2', sequence='APIDKDFGQMPTREDFQ'), 
-        btmm.Protein(name='seq3', sequence='GPVDREYFQXSKDEYN', allow_x=True), 
+        btmm.Protein(name='seq3', sequence='GPVDREYFQ|SKDEYN', allow_sep=True), 
         btmm.Protein(name='seq4', sequence='WRTDPYMNCQWSLKCF'), 
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(fasta)
+    output = btf.parse_fasta(fasta)
     assert output == expected
 
 
-def test_parse_fasta_protein_detect_protein_with_x_allow_x_false():
-    fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQXSKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
+def test_parse_fasta_protein_detect_protein_with_sep_allow_sep_false():
+    fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQ|SKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
 
-    with pytest.raises(ValueError, match="GPVDREYFQXSKDEYN is not a valid Protein sequence."):
-        output = btp.parse_fasta(fasta, molecule_type="protein", allow_x=False)
+    with pytest.raises(ValueError, match="GPVDREYFQ|SKDEYN is not a valid Protein sequence."):
+        output = btf.parse_fasta(fasta, molecule_type="protein", allow_sep=False)
 
 
-def test_parse_fasta_protein_detect_protein_with_x_allow_x_true():
-    fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQXSKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
+def test_parse_fasta_protein_detect_protein_with_sep_allow_sep_true():
+    fasta = ">seq1\nAPLPERDFGNMTREEWQ\n>seq2\nAPIDKDFGQMPTREDFQ\n>seq3\nGPVDREYFQ|SKDEYN\n>seq4\nWRTDPYMNCQWSLKCF\n>seq5\nWRSDPFMNCQWTIRCY\n"
     
     expected = [
         btmm.Protein(name='seq1', sequence='APLPERDFGNMTREEWQ'), 
         btmm.Protein(name='seq2', sequence='APIDKDFGQMPTREDFQ'), 
-        btmm.Protein(name='seq3', sequence='GPVDREYFQXSKDEYN', allow_x=True), 
+        btmm.Protein(name='seq3', sequence='GPVDREYFQ|SKDEYN', allow_sep=True), 
         btmm.Protein(name='seq4', sequence='WRTDPYMNCQWSLKCF'), 
         btmm.Protein(name='seq5', sequence='WRSDPFMNCQWTIRCY')
     ]
 
-    output = btp.parse_fasta(fasta, molecule_type="protein", allow_x=True)
+    output = btf.parse_fasta(fasta, molecule_type="protein", allow_sep=True)
     assert output == expected
 
 
@@ -374,7 +375,7 @@ def test_parse_fatsa_dna_with_n_allow_n_false(tmp_path):
     "CGTACGTACGTCAGTACGTCAGTCNT\n"
     )
     with pytest.raises(ValueError, match = "CGTACGTACGTCAGTACGTCAGTCNT is not a valid DNA sequence."):
-        output = btp.parse_fasta(str(fasta), "dna", allow_n=False)
+        output = btf.parse_fasta(str(fasta), "dna", allow_n=False)
 
 
 def test_parse_fatsa_dna_with_n_allow_n_true(tmp_path):
@@ -401,7 +402,7 @@ def test_parse_fatsa_dna_with_n_allow_n_true(tmp_path):
         btmm.DNA(name='seq5', sequence='CGTACGTACGTCAGTACGTCAGTCNT', allow_n=True)
     ]
 
-    output = btp.parse_fasta(str(fasta), "dna", allow_n=True)
+    output = btf.parse_fasta(str(fasta), "dna", allow_n=True)
     assert output == expected
 
 
@@ -425,7 +426,7 @@ def test_fasta_file_rejects_empty_records(tmp_path, contents):
     fasta.write_text(contents)
 
     with pytest.raises(ValueError, match="No FASTA records|Missing sequence"):
-        btp.parse_fasta(str(fasta))
+        btf.parse_fasta(str(fasta))
 
 
 def test_fasta_file_rejects_sequence_before_header(tmp_path):
@@ -433,7 +434,7 @@ def test_fasta_file_rejects_sequence_before_header(tmp_path):
     fasta.write_text("ACGT\n>a\nATGC\n")
 
     with pytest.raises(ValueError, match="before first header"):
-        btp.parse_fasta(str(fasta))
+        btf.parse_fasta(str(fasta))
 
 
 def test_fasta_file_preserves_wrapped_sequences_and_names(tmp_path):
@@ -450,7 +451,7 @@ def test_fasta_file_preserves_wrapped_sequences_and_names(tmp_path):
         "\n"
     )
 
-    sequences = btp.parse_fasta(str(fasta), molecule_type="dna")
+    sequences = btf.parse_fasta(str(fasta), molecule_type="dna")
 
     assert [(seq.name, seq.sequence) for seq in sequences] == [
         ("alpha", "ACGT"),
@@ -475,20 +476,20 @@ def test_fasta_rejects_empty_sequence_after_truncation(fasta_source):
     source = fasta_source(">empty\n*WE\n>valid\nWF\n")
 
     with pytest.raises(ValueError, match="empty after stop-codon truncation"):
-        btp.parse_fasta(source, stop_action="truncate")
+        btf.parse_fasta(source, stop_action="truncate")
 
 
 def test_fasta_rejects_exclusion_of_every_record(fasta_source):
     source = fasta_source(">a\nWE*\n>b\nW*F\n")
 
     with pytest.raises(ValueError, match="No sequences remain"):
-        btp.parse_fasta(source, stop_action="exclude")
+        btf.parse_fasta(source, stop_action="exclude")
 
 
 def test_fasta_truncates_at_first_stop_codon(fasta_source):
     source = fasta_source(">a\nWE*AA*GG\n>b\nWF\n")
 
-    sequences = btp.parse_fasta(source, stop_action="truncate")
+    sequences = btf.parse_fasta(source, stop_action="truncate")
 
     assert [(seq.name, seq.sequence) for seq in sequences] == [
         ("a", "WE"),
@@ -499,7 +500,7 @@ def test_fasta_truncates_at_first_stop_codon(fasta_source):
 def test_fasta_exclusion_preserves_remaining_records(fasta_source):
     source = fasta_source(">keep1\nWE\n>remove\nW*F\n>keep2\nWY\n")
 
-    sequences = btp.parse_fasta(source, stop_action="exclude")
+    sequences = btf.parse_fasta(source, stop_action="exclude")
 
     assert [(seq.name, seq.sequence) for seq in sequences] == [
         ("keep1", "WE"),
@@ -511,4 +512,32 @@ def test_fasta_rejects_unknown_stop_action(fasta_source):
     source = fasta_source(">a\nWE\n>b\nWF\n")
 
     with pytest.raises(ValueError, match="Unsupported stop action"):
-        btp.parse_fasta(source, stop_action="ignore")
+        btf.parse_fasta(source, stop_action="ignore")
+
+
+dna_strategy = st.text(alphabet="ACGT", min_size=2500, max_size=5000)
+@given(dna_strategy)
+@settings(verbosity=Verbosity.verbose, suppress_health_check=[HealthCheck.function_scoped_fixture, HealthCheck.large_base_example,], max_examples=20, deadline=None)
+def test_prepare_sanger_fasta_works_with_sanger_read(tmp_path, dna):
+
+    fasta = tmp_path / "test.fasta"
+    fasta.write_text(f">test\n{dna}")
+    proteins = btf.prepare_sanger_fasta(str(fasta))
+
+    assert isinstance(proteins, list)
+    assert all(isinstance(molecule, btmm.Protein) for molecule in proteins)
+    assert all(len(molecule)>90 for molecule in proteins)
+
+
+def test_prepare_sanger_fasta_rejects_multi_sequence_fasta(tmp_path):
+    fasta = tmp_path / "test.fasta"
+    fasta.write_text(">seq1\ngtcagtcgtacgtcagtgctagtcgtcagtgtac\n>seq2\ncagtctgacgtcgtagtcgatcgtcgtaca")
+    with pytest.raises(ValueError):
+        proteins = btf.prepare_sanger_fasta(str(fasta))
+
+
+def test_prepare_sanger_fasta_rejects_empty_fasta(tmp_path):
+    fasta = tmp_path / "test.fasta"
+    fasta.write_text("")
+    with pytest.raises(ValueError):
+        proteins = btf.prepare_sanger_fasta(str(fasta))

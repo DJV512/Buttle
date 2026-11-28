@@ -1,0 +1,438 @@
+>AM773729|IGHV1-1*01|Vicugna pacos|F|V-REGION|32643..32938|296 nt|1| | | | |296+0=296| |rev-compl|
+caggtccagctggtgcagccaggggctgagctgaggaagcctggggctttgctgaaggtc
+tcctgcaaggcttctggatacaccttcaccagctactacatagactgggtgcgacaggcc
+cctggacaagggcttgggtgggtgggaagaattgaccctgaagacggtggcacaaattat
+gcacagaagttccagggcagagtcaccttgactgcagacacgtccaccagcacagcctac
+gtggagctgagcagtctgagatctgaggacacggccgtgtgttactgtgtgagaga
+>AM939697|IGHV1S2*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtccagttggtgcagccaggggctgagctgagaaaacctggggcatcagtgaaggtc
+tcctgcaaggcttctggatacaccttcaccagctactacatagactgggtgcgacaggcc
+cctggacaagggcttgagtggatgggaagaattgaccctgaagatggtggcacaaagtat
+gcacaaaagttccagggcagagtcaccttcactgcagacacgtccaccagcacagcctac
+gtggagctgagcagtctgagatctgagggcacgccggtgtattactgt
+>AM939698|IGHV1S3*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtccagctggtgcagccaggggctgagctgaggaagcctggggcttcactgaaggtc
+tcctgcaaggcttctggatacaccttcaccagctactacatagactgggtgcgacaggcc
+cctggacaagggcttgagtggatgggaagaattgaccctgaagatggtggcacaaagtat
+gcacagaagttccagggcagagtcaccttcactgcagacacatccaccagaacagcctac
+gtggagctgagcagtctgagatctgagggcacggccgtgtattactgt
+>AM939699|IGHV1S4*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtccagctggtgcagccaggggctgagctgaggaagcctggggcttcgctgaaggtc
+tcctgcaaggcttctggatacaccttcaccagctactacatagactgggtgcgacaggcc
+cctggacaagggcttgagtggatgggaagaattgaccctgaagatggtggcacaaagtat
+gcacagaagttccagggcagagtcaccttcactgcagacacatccaccagcacagcctac
+gtggagctgagcagtctgagatctgagggcacggccgtgtattactgt
+>AM939701|IGHV1S6*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtccagctggtgcagccaggggctgagctgagaaaccctggggcatcagtgaaggtc
+tcctgcaaggcttctggatacaccttcaccagctactacatagactgggtgcgacaggcc
+cctggacaagggcttgagtggatgggaagaattgaccctgaagatggtggcacaaagtat
+gcacaaaagttccagggcagagtcaccttcactgcagacacgtccaccagcacagcctac
+gtggagctgagcagtctgagatctgagggcacggccgtgtattactgt
+>AM773729|IGHV3-1*01|Vicugna pacos|F|V-REGION|12791..13086|296 nt|1| | | | |296+0=296| | |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcacttttgatgattatgccatgagctgggtccgacaggct
+ccagggaaggggctggagtgggtctcagctattagctggaatggtggtagcacatactat
+gcagaatccatgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgaggacacggccgtgtattactgtgcaaaaga
+>AM773729|IGHV3-2*01|Vicugna pacos|F|V-REGION|27864..28159|296 nt|1| | | | |296+0=296| |rev-compl|
+caggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggactcaccttcagtagctactacatgagctgggtccgccaggct
+ccagggaaggggctggagtcggtgtccagtatttatagttacagtagtaacacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgaggacacggccgtgtattactgtgccacagg
+>AM773729|IGHV3-3*01|Vicugna pacos|F|V-REGION|685..980|296 nt|1| | | | |296+0=296| | |
+caggtgcagctggtagagtctgggggaggattggtgcaggctgggggctctctgagactc
+tcctgtgcagcctctggacgcaccttcagtagctatgccatgggctggttccgccaggct
+ccagggaaggagcgtgagtttgtagcagctattagctggagtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgaggacacggccgtttattactgtgcagcaga
+>AM773548|IGHV3S1*01|Vicugna pacos|F|V-REGION|6852..7147|296 nt|1| | | | |296+0=296| | |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctactggatgtattgggtccgtcaggct
+ccagggaaggggctcgagtgggtctcagctattaatactggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgaggacacggccgtgtattactgtgcaaaaga
+>AM939768|IGHV3S10*01|Vicugna pacos|F|V-REGION|1..285|285 nt|1| | | | |285+0=285|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgacatgagctgggtccgccaggct
+ccagggaaggggctcgagtgggtgtccggtatttatagtgatggtagcacatactatgca
+gactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtatctg
+caaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939707|IGHV3S11*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgacaggct
+ccagggaaggggctggagtcggtgtccagtatttatagttacagtagtaacacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgaggacatggccgtgtattactgt
+>AM939708|IGHV3S12*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgacaggct
+ccagggaaggggctggagtcggtgtccagtatttatagttacagtagtaacacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgagggcacggccgtgtattactgt
+>AM939709|IGHV3S13*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggactcaccttcagtagctattacatgagctgggtccgccaggct
+ccagggaaggggctggagtcggtgtcaactatttatagttacggtggtaacacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939710|IGHV3S14*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcaggctgggggttctctgagactc
+tcctgtgcagcctctggactcaccttcagtagctacgccatgagctgggtccgccaggct
+ccagggaaggggctggagtcggtgtcaactattaatagtgacggtagtaacacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgacggcacggccgtgtattactgt
+>AM939711|IGHV3S15*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcacttttgatgattatgccatgagctgggtccgacaggct
+ccagggaaggggctggagtgggtctcagctattagctggaatggtggtagcacatactat
+gcagaatccatgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgagggcacggccgtgtattactgt
+>AM939712|IGHV3S16*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcaggtggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcacttttagtgattatgccatgagctgggtccgacaggct
+ccagggaaggggctggagtgggtctcagctattagctggaatggtggtagcacatactat
+gcagaatccatgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgagggcacggccgtgtattactgt
+>AM939713|IGHV3S17*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcacttttgatgattatggcatgagctgggtccgccattct
+ccagggaagggactggagtgggtctcagctattagctggaatggtggtagcacatactat
+gcagaatccatgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939714|IGHV3S18*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggactcacctttggtagctactggatgtactgggtccgccaggct
+ccagggaaggggctggagtgggtgtccagtattaatactggtggtgatagctcatactac
+gcagactccatgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939716|IGHV3S2*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctctgccatgagctgggtccgacaggct
+ccagggaaggggctggagtgggtgtccagtatttatagttacagtagtaacacatactat
+gcagactccgtgaagggccgattcaccatctccacagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgaggacacggccgtgtattactgt
+>AM939718|IGHV3S20*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtctgggggaggcttggtgcagcctggggtttctctgagactc
+tcctgtgcagcctctggattcaccttcagtagccactacatgagctgggtccaccaggct
+ccagggaaggggctggagtgggtgtccagtattaatactggtggtgatagctcattctac
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939723|IGHV3S25*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctactggatgaactgggtccgccaggct
+ccagggaaggggctcgagtgggtctcagctattaatagtggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939724|IGHV3S26*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctactggatgaactgggtccgccaggct
+ccagggaaggggctcgagtgggtctcagctattaatagtggtggtggtagcacaagctac
+gcagactccatgaagggccaattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939725|IGHV3S27*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcacctttggtagctactggatgtactgggtccgccaggct
+ccagggaaggggctggagtgggtctcagctattaatagtggtggtggtagcacaagctac
+gcagactccatgaagggccaattcaccatctccagtgacaacgccaggaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939726|IGHV3S28*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagagtc
+tcctgtgcagcctctggattcaccttcagtagctactacatgagctgggtccgccaggct
+ccagggaaggggctcgagtgggtctcagctattaatactggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939727|IGHV3S29*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctggggggggcttggtgcagcctggggggtctctgagagtc
+tcctgtgcagcctctggattcaccttcagtagctactacatgagctgggtccgccaggct
+ccagggaaggggctcgagtgggtctccactattaataccggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939729|IGHV3S30*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccaggct
+ccagggaaggggcctgagtgggtctcagctattaatactggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939730|IGHV3S31*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccaggct
+ccaggaaaggggcccgagtgggtctcagctattaatagtggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939731|IGHV3S32*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcggaagctatgacatgagctgggtccgccaggct
+ccaggaaaggggcccgagtgggtctcagctattaatagtggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939732|IGHV3S33*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgacatgagctgggtccgccaggcc
+ccaggaaaggggcccgagtgggtctcagatattaatagcggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939733|IGHV3S34*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtctgggggaggcctggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttgggaagctatgacatgagctgggtccgccaggct
+ccaggaaaggggcccgagtgggtctcatgtattaatagtggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaatgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939734|IGHV3S35*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcaggtggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccaggct
+ccaggaaaggggctcgagtgggtctcatatattaatagtggtggtggtagcacatactat
+gcagactcagtgaagggccggttcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgaggacacggccgtgtattactgt
+>AM939735|IGHV3S36*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcgataactatgccatgagctgggtccgccaggct
+ccaggaaaggggctcgagtgggtctcatatattaatagtggtggtggtagcacatactat
+gcagactcagtgaagggccggttcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939736|IGHV3S37*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccgggct
+ccaggaaaggggctcgagtgggtctcatatattaatagtggtggtggtagcacatattat
+gcagactccgtgaagggccggttcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939717|IGHV3S38*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcggaagctatgacatgagctgggtccgccgggct
+ccaggaaaggggctcgagtgggtctcatatattaatagtggtggtggtagcacatactat
+gcagactcagtgaagggccggttcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939737|IGHV3S39*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtctgggggaggcttggtgcaacctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgctatgagctgggtccgccaggct
+ccaggaaaggggctcgagtgggtctcagatattaatagtggtggtggtagcacatactat
+gcagactccgtgaagggccggttcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939738|IGHV3S4*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgtgggaggcttggtgcaggatggggggtctctgagactc
+tcctgtgcagcctctggacgcaccttcagtagctctgccatgagctgggtccgacaggct
+ccagggaaggggctggagtgggtgtccagtatttatagttacagtagtaacacatacaat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939739|IGHV3S40*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgacatgagctgggtccgccaggct
+ccagggaaggggctcgagtgggtctcagctattaatagtggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgaggacacggccgtgtattactgt
+>AM939740|IGHV3S41*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccaggct
+ccaggaaaggggctcgagtgggtctcagctattaatagtggtggtggtagcacaagctat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939741|IGHV3S42*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccaggct
+ccaggaaaggggctcgagtgggtctcagctattaatagtggtggtggtagcacaagctat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939742|IGHV3S43*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtccgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccattct
+ccagggaaggggctggagtgggtctcagctattaatagtggtggtggtagcacaagctac
+gcagactccatgaagggccaattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939743|IGHV3S44*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgagctgggtccgccaggct
+ccaggaaaggggctcgagtgggtctcagctattaatggtggtgatggtagcacaagctat
+gcagactccgtgaagggccgatccaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939744|IGHV3S45*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caagtgcagctggtggagtctgggggaggcttggtgcaggctgggggctctctgaaacac
+tcctgtgcagcctctggactcaccttcggaagctatgacatgagctgggtccgccaggct
+ccaggaaaggggcccgagtgggtctcagctattaatagtggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939745|IGHV3S46*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcggaagctatgtcttgagctgggtctgccattct
+ccagggaaggggctggagtgggtctcagctattaatagttgtggtggtagcacaagctac
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939748|IGHV3S5*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggactcaccttcagtagctactacatgagctgggtccgccaggct
+ccagggaaggggctggagtgggtgtccggtatttatagtgatggtagtgacacatactat
+gcagactccgtggagggccggttcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM773548|IGHV3S53*01|Vicugna pacos|F|V-REGION|33845..34137|293 nt|1| | | | |293+0=293| | |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggaagcatcttcagtatcaatgccatgggctggtaccgccaggct
+ccagggaagcagcgcgagttggtcgcagctattactagtggtggtagcacaaactatgca
+gactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtatctg
+caaatgaacagcctgaaacctgaggacacggccgtctattactgtaatgcaga
+>AM939756|IGHV3S54*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggaagcatcttcagtatcaatgccatgggctggtaccgccaggct
+ccagggaagcagcgcgagttggtcgcagctattaatactggtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagtctgaaatctgagggcacggccgtgtattactgt
+>AM939763|IGHV3S55*01|Vicugna pacos|F|V-REGION|1..285|285 nt|1| | | | |285+0=285|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcaggctgggggctctctgagacac
+tcctgtgcagcctctggactcaccttcggtagctatgccatgggctggtaccgccaggct
+ccagggaaggagcgcgagttggtcgcagctattagtagtggtggtagcacatactatgca
+gactctgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtatctg
+caaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939764|IGHV3S56*01|Vicugna pacos|F|V-REGION|1..285|285 nt|1| | | | |285+0=285|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcctggtgcaggctgggggctctctgagacac
+tcctgtgcagcctctggactcaccttcggtagctatgccatgggctggtaccgccaggct
+ccagggaaggagcgcgagttggtcgcagctattagtagtggtggtagcacatactatgca
+gactccgtgaagggccgattcaccatctccagagacaatgccaagaacacggtgtatctg
+caaatgaacagcctgaaacctgagggcacggccgtgtcttactgt
+>AM939765|IGHV3S57*01|Vicugna pacos|F|V-REGION|1..285|285 nt|1| | | | |285+0=285|partial in 3'| |
+caggtgcagctggtagagtctgggggaggattggtgcaggctgggggctctctgagactc
+tcctgtgcagcctctggacgcaccttcagtagctatgccatgggctggtaccgccaggct
+ccagggaaggagcgcgagttggtcgcagctattagtagtggtggtagcacatactatgca
+gactctgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtatctg
+caaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939752|IGHV3S58*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtagagtctgggggaggattggtgcaggctgggggctctctgagactc
+tcctgtgcagcctctggacgcaccttcagtagctatgccatgggctggttccgccaggct
+ccagggaaggagcgtgagtttgtagcagctattagctggattggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939753|IGHV3S59*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcaggtggtggagtctgggggaggattggtgcaggctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgggctggttccgccaggct
+ccagggaaggagcgtgagtttgtagcagctattagctggagtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939749|IGHV3S6*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctactggatgaactgggtccgccaggct
+ccagggaaggggctcgagtgggtgtccggtatttatagtgatggtagtgacacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939754|IGHV3S60*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttggataactatgccatgggctggttccgccaggct
+ccagggaaggagcgtgagtttgtctcatgtattagctggagtggtggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939757|IGHV3S61*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcactttggattattatgccataggctggttccgccaggcc
+ccagggaaggagcgcgagggggtctcatgtattagtagtagtgatggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaatgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939758|IGHV3S62*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcactttggattattatgccataggctggttccgccaggcc
+ccagggaaggagcgcgagggggtctcatgtattagtagtagtgatggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaatgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcccggccgtgtattactgt
+>AM939759|IGHV3S63*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcaggctgggggttctctgagactc
+tcctgtgcagcctctggattcactttggattattatgccataggctggttccgccaggcc
+ccagggaaggagcgcgagggggtctcatgtattagtagtagtgatggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939760|IGHV3S64*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcaggtcgtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttggattattatgccataagctggttccgccaggcc
+ccagggaaggagcgcgagggggtctcatgtattaatagtagtgatggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939761|IGHV3S65*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcactttggattattatgccataggctggttccgccaggcc
+ccagggaaggagcgtgagggggtctcatgtattagtagtagtggtggtagcacaaactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgaggacacagccgtttattactgt
+>AM939762|IGHV3S66*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctcgtggagtctgggggaggcttggtgcaggctggggggtctctgagactc
+tcctgtgcagcctctggattcactttcgatgattatgccataggctggttccgccaggcc
+ccagggaaggagcgtgagggggtctcatgtattagtagtagtgatggtagcacatactat
+gcagactccgtgaagggccgattcaccatctccagtgacaacgccaagaacacggtgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939766|IGHV3S67*01|Vicugna pacos|F|V-REGION|1..285|285 nt|1| | | | |285+0=285|partial in 3'| |
+gaggtgcagctggtggagtctgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgctatgagctgggtccgccaggct
+ccagggaaggagcgcgagttggtcgcagctattagtagtggtggtagcacatactatgca
+gactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtatctg
+caaatgaacagtctgaaatctgagggcacggccgagtattactgt
+>AM939755|IGHV3S68*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagtctgtgggaggcttggtgcaggatggggggtctctgagactc
+tcctgtgcagcctctggacgcacattcagtagatctgccatgaggtggttccgccaggct
+ccagggaaggagcgcgagtgggtctcatgtattagtagtagtgatggtagcacaaactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939750|IGHV3S7*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctggtggagactgggggaggcttggtgcagcctgggggttctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctctgccatgagctgggtccgccaggct
+ccagggaaggggctggagtgggtgtccggtatttatagtgatggtagtgacacatactat
+gcagactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtat
+ctgcaaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM939751|IGHV3S8*01|Vicugna pacos|F|V-REGION|1..285|285 nt|1| | | | |285+0=285|partial in 3'| |
+cagttgcagctcgtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgggctgggcccgccaggtt
+ccagggaaggggctcgagtgggtgtccggtatttatagtgatggtagcacatactatgca
+gactccgtgaagggccgattcaccatctccagagacaacgccaagaacacgctgtatctg
+caaatgaacagtctgaaatctgagggcacggccgtgtattactgt
+>AM939767|IGHV3S9*01|Vicugna pacos|F|V-REGION|1..285|285 nt|1| | | | |285+0=285|partial in 3'| |
+caggtgcagctggtggagtctgggggaggcttggtgcagcctggggggtctctgagactc
+tcctgtgcagcctctggattcaccttcagtagctatgccatgggctgggcccgccaggtt
+ccagggaaggggctcgagtgggtgtccggtatttatagtgatggtagcacatactatgca
+gactccgtgaagggccgattcaccatctccagagacaacgccaagaacacggtgtatctg
+caaatgaacagcctgaaacctgagggcacggccgtgtattactgt
+>AM773548|IGHV4S1*01|Vicugna pacos|F|V-REGION|23907..24205|299 nt|1| | | | |299+0=299| | |
+caggtgcagctgcaggagtcgggcccaggcctggtgaagccctcgcagacgctctccctc
+acctgcactgtctctggtggctccatcacaaccagctattatgcttggagctggatccgc
+cagcccccagggaaggggctggagtggatgggagtcatagcttatgatggcagcacttac
+tacagcccatccctcaagagccgcacttccatctccagggacacgtccaagaaccagttc
+tccctgcagctgagctctgtgacccctgaggacacggccgtgtattactgtgccagaga
+>AM939702|IGHV4S10*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+gaggtgcagctgcaggagtcgggcccaggcctggtgaagccctcgcagatgctctccctc
+acctgcacactctctggtgactccatcacaaccagctgttatgcttggagctggatccgc
+cagcccccagggaagggcctggagtggatgggagccatatatagcggcagcacttactac
+agcccatccctcaagagccgcacttccatctccagggacacgtccaagaaccagttctcc
+ctgcagctgagctctgtgacccctgagggcacggccgtgtattactgt
+>AM939769|IGHV4S2*01|Vicugna pacos|F|V-REGION|1..291|291 nt|1| | | | |291+0=291|partial in 3'| |
+gaggtgcagctgcaggagtcgggcccaggcctggtgaagccctcgcagacgctctccctc
+acctgcactgtctctggtggctccatcacaaccagctattatgcttggagctggatccgc
+cagcccccagggaaggggctggagtggatgggagccatagcttatagcggcagcacttac
+tacagcccatccctcaagagccgcacctccatctccagggacacgtccaacaaccagttc
+tccctgcagctgagctctgtgacccctgagggcacggccgtgtattactgt
+>AM939770|IGHV4S3*01|Vicugna pacos|F|V-REGION|1..291|291 nt|1| | | | |291+0=291|partial in 3'| |
+gaggtgcaggtgcaggagtcgggcccaggcctggtgaagccctcgcaggcgctctccctc
+acctgcactgcctctggtggctccaacacaaccagctattatgcttggagctggatccgc
+cagcccccagggaaggggctggagtggatgggagccatagcttatagcggcagcacttac
+tacagcccatccctcaagagccgcacctccatctccagggacacgtccaacaaccagttc
+tccctgcagctgagctctgtgacccctgaaggcacggccgtgtattactgt
+>AM939771|IGHV4S4*01|Vicugna pacos|F|V-REGION|1..291|291 nt|1| | | | |291+0=291|partial in 3'| |
+caggtgcagcggcaggagtcgggcccaggcctggtgaagccctcgcagatgctctccctc
+acctgcactgcctctggtggctccaacacaaccagctattatgcttggagctggatccgc
+cagcccccagggaaggggctggagtggatgggagccatagcttatgatggcagcacttac
+tacagcccatccctcaagagccacacttccatctccagggacacgtccaagaaccagttc
+tccctgcagctgagctctgtgacccctgagggcacggccgtgtattactgt
+>AM939772|IGHV4S5*01|Vicugna pacos|F|V-REGION|1..291|291 nt|1| | | | |291+0=291|partial in 3'| |
+caggtgcagctgcaggagtcgggcccaggcctggtgaagccctcacagacgctctccctc
+acctgcactgtctctggtggctccatcacaaccagctattactactggagctggatccgc
+cagcccccagggaaggggctggagtggatgggagccatagcttatgatggcagcacttac
+tacagcccatccctcaagagccgcacttccatctccagggacacgtccaagaaccagttc
+tccctgcagctgagctctgtgacccctgaaggcacggccgtgtattactgt
+>AM939773|IGHV4S6*01|Vicugna pacos|F|V-REGION|1..291|291 nt|1| | | | |291+0=291|partial in 3'| |
+gaggtgcagctgcaggagtcgggcccaggcctgctgaagccctcgcagacgctctccctc
+acctgcgctgtctatggtggctccatcacaaccagctattactactggagctggatccgc
+cagcccccagggaaggggctggagtggatgggagccatagcttatgatggcagcacttac
+tacagcccatccctcaagagccacacttccatctccagggacacgtccaagaaccagttc
+tccctgcagctgagctctgtgacccctgagggcacggccgtgtattactgt
+>AM939704|IGHV4S7*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctgcaggagtcgggcccaggcctggtgaagccctctcagacgctctccctc
+acctgcgctgtctatggtggctccatcacaaccagctgttatgcttggagctgtatctgc
+cagcccccagagaaggggctggagtggatggcagccatatatagcggcagcacttactac
+agcccatccctcaagagccacacttccatctccagggacacgtccaagaaccagttctcc
+ctgcagctgagctctgtgacccctgagggcacggccgtgtattactgt
+>AM939705|IGHV4S8*01|Vicugna pacos|F|V-REGION|1..288|288 nt|1| | | | |288+0=288|partial in 3'| |
+caggtgcagctgcaggagtcgggcccaggcctggtgaagccctcgcagacgctctccctc
+acctgcactgcctctggtggctccaacacaaccagctattatgcttggagctggatccgc
+cagcccccagggaaggggctggagtggatgggagccatctatagcggcagcacttactac
+agcccatccctcaagagccgcacctccatctccagggatacgtccaacaaccagttctcc
+ctgcagctgagctctgtgacccctgagggcacgtgcgtgtattactgt

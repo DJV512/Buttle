@@ -2,7 +2,45 @@
 
 All notable changes to Buttle will be listed here.
 
-## [0.4.0] - 2026-11-xx
+## [0.5.0] - 2026-11-27
+
+### Added
+- Antibody class, in models/molecules.py
+    - Note that this class is not yet used in any buttle workflows, 
+      but is available in the Python API
+- Antibody module
+    - Submodule detect
+        - Antibody heavy and light sequence detection from Sanger DNA sequencing reads
+    - Submodeule germline
+        - Determine inferred germline genes for heavy and light V and J genes
+        - Species supported: human, mouse, alpaca
+- Data module
+    - Aligned antibody reference profiles for V, K and L for use in detect
+    - Germline FASTA files for use in germline assignment
+        - IMGT Licensing information
+- Dialogs for opening files and folders, and saving FASTA files
+
+### Changed
+- Added a Sanger FASTA parsing function for us in detect, in fasta.py
+    - Takes a FASTA file with a single Sanger Sequence read
+    - Reads in the DNA, and translates all six frames
+    - Returns a list of Protein objects
+- Added new subparsers and dispatching functions in cli.py
+- Renamed some testing files
+- Updated README
+- Updated custom help message in constants.py
+
+### Testing
+- Appropriate testing for antibody detection
+    - Output vs expected results
+    - Rust vs Python backends
+- Appropriate testing for antibody germline assignment
+    - Output vs expected results
+    - Rust vs Python backends
+- Hypothesis based testing for the Sanger FASTA parsing function
+
+
+## [0.4.0] - 2026-11-10
 
 ### Added
 - New DNA class, in models/molecules.py
@@ -12,7 +50,7 @@ All notable changes to Buttle will be listed here.
 - Added `--backend` argument to dna_align to choose "rust" or "python" (Rust defaults)
 - Added `--stop-action` argument to FASTA parsing to select option when stop codons ("*") are present ("error", "truncate", "exclude"). Defaults to "error"
 - Added `--molecule-type` argument to FASTA parsing to declare "dna" or "protein" (defaults to "auto", inferring from bases/residues present)
-- Added `--tree` argument parameter to MSA which optionally prints the final alignment Cluster tree to the terminal
+- Added `--tree` argument to MSA which optionally prints the final alignment Cluster tree to the terminal
 - Added molecule_type parameter to "Profile", for use in image rendering
 - New validation.py module
     - check_alignment_size() ensures that an alignment will not use excessive memory before running
@@ -50,7 +88,9 @@ All notable changes to Buttle will be listed here.
 - Argument `--backend` added to MSA and protein_align, with choices "rust" and "python" (Rust defaults) 
 
 ### Changed
-- Bundled JetBrains Mono Regular Font for cross-platform image generation, replacing the macOS-specific Menlo font dependency
+- Font module
+    - Bundled JetBrains Mono Regular Font for cross-platform image generation
+    - Replaces the macOS-specific Menlo Font dependency
 - Updated the README
 
 ### Fixed

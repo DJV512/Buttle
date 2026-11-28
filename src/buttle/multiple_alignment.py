@@ -4,7 +4,7 @@ from math import inf
 from .models import molecules as btmm
 from .models import alignments as btma
 from . import constants as btc
-from . import parsers as btp
+from . import fasta as btf
 from . import pairwise as btpa
 from . import validation as btv
 from . import buttle_rust as btrust
@@ -207,6 +207,8 @@ def _msa_sigma_protein(
                 continue
             elif left_residue == "-" or right_residue == "-":
                 score += btc.PROTEIN_GAP
+            elif left_residue == "X" or right_residue == "X":
+                continue
             else:
                 score += btc.BUTTLE_COMPARE[left_residue][right_residue]
     return score/comparisons
@@ -300,7 +302,7 @@ def _merge(
         gap_open: int,
         gap_extend: int,
         molecule_type:str,
-    ) -> btma.Profile:
+    ) -> btma.Profile | float:
     '''
     Merge two alignment profiles using affine gap penalties and molecule-specific column scoring.
     '''
@@ -372,7 +374,7 @@ def _merge(
                 (score_hori[i, j-1][0] + gap_extend, "hori"),
                 key = itemgetter(0)
             )
-   
+
     return _global_msa_backtrack(left, right, score_diag, score_vert, score_hori, left_length-1, right_length-1, molecule_type)
 
 
@@ -437,7 +439,7 @@ def _move_reference_sequence_to_top(
 
 
 def msa(
-        source:str,
+        sequences:str | list[btmm.Protein] | list[btmm.DNA] | list[btmm.Antibody],
         gap_open:int = -10,
         gap_extend:int = -3,
         backend:str = "rust",
@@ -446,15 +448,20 @@ def msa(
         print_tree:bool = False,
     ) -> btma.Profile:
     r'''
-    Function that takes in sequences in FASTA format, and returns a multiple sequence alignment.
+    Function that takes in sequences and returns a multiple sequence alignment.
 
-    Input to MSA must be a string that represents a FASTA file location, or a string formatted like a FASTA file.
+    Input may be a FASTA filename, a FASTA-formatted string, a list of Protein objects, a list of DNA objects or a list of Antibody objects.
+    
+    Lists must contain at least two molecules of the same type.
 
     Python usage:
     ```python
     from buttle import msa
     
     aligned_profile = msa("example.fasta", gap_open = -10, gap_extend = -3)
+    
+    sequences = [Protein1, Protein2, Protein3]
+    aigned_profile = msa(sequences)
     ```
 
     Command-line usage with a FASTA-file:
@@ -467,13 +474,28 @@ def msa(
     buttle msa $'>name1\nsequence1\n>name2\nsequence2\n>name3\nsequence3' --diff
     ```
     '''
-
     # Parse sequences from FASTA file or string
-    sequences = btp.parse_fasta(source, molecule_type=molecule_type, allow_x=True, allow_n=True, stop_action=stop_action)
+    if isinstance(sequences, str):
+        sequences = btf.parse_fasta(sequences, molecule_type=molecule_type, allow_sep=True, allow_n=True, stop_action=stop_action)
     
     # Ensure there are at least two sequences to align.
     if len(sequences) < 2:
         raise ValueError("Multiple alignment requires at least two sequences.")
+
+    # Ensure that sequences are all of the same type, and are of a supported type.
+    if not (
+        all(isinstance(m, btmm.Protein) for m in sequences) or 
+        all(isinstance(m, btmm.DNA) for m in sequences) or 
+        all(isinstance(m, btmm.Antibody) for m in sequences)
+    ):
+        raise TypeError("Unsupported type or mixed type list supplied.")
+
+    if isinstance(sequences[0], btmm.Antibody):
+        sequences = [btmm.Protein(name=ab.name, sequence=f"{ab.heavy_chain.sequence}||{ab.light_chain.sequence}", allow_sep=True) for ab in sequences]
+
+    # Defensive check to ensure all sequence names are unique
+    if len(sequences) != len(set(molecule.name for molecule in sequences)):
+        raise ValueError("Every sequence name must be unique.")
 
     # Set reference sequence and molecule type
     reference_sequence = sequences[0]

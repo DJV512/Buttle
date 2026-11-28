@@ -1,6 +1,7 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 from . import molecules as btmm
 from collections import Counter
+import json
 
 @dataclass
 class AlignedPair:
@@ -60,12 +61,35 @@ class Profile:
     alignment: list[list[str]]
     molecule_type: str 
 
-    def __str__(self):
+    def __str__(self) -> str:
         text = ""
         for name, align in zip(self.name, self.alignment):
             text += f"{name}, {align}\n"
 
         return text
+
+    def __len__(self) -> int:
+        return len(self.name)
+
+
+    def __getitem__(self, key) -> tuple[str, list[str]]:
+        return [self.name[key], self.alignment[key]]
+
+
+    def to_json(self, path: str) -> None:
+        with open(path, "w") as f:
+            data = asdict(self)
+            data["alignment"] = ["".join(seq) for seq in self.alignment]
+            json.dump(data, f, indent=2)
+
+
+    @classmethod
+    def from_json(cls, path: str) -> Profile:
+        with open(path) as f:
+            data = json.load(f)
+        data["alignment"] = [list(seq) for seq in data["alignment"]]
+        return cls(**data)
+
 
     def add_consensus(self):
         consensus = []

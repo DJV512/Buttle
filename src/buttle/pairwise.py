@@ -167,5 +167,10 @@ def _sigma_dna(str1:str, str2:str) -> int:
 def _sigma_protein(str1:str, str2:str) -> int:
     '''
     Returns the BLOSUM62 comparison score between two amino acids.
+
+    Unknown amino acids do not affect the score in either direction.
     '''
-    return btc.BUTTLE_COMPARE[str1][str2]
+    if str1 == "X" or str2 == "X":
+        return 0
+    else:
+        return btc.BUTTLE_COMPARE[str1][str2]

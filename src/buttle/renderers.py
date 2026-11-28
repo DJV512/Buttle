@@ -205,6 +205,8 @@ def _analyze_protein_profile(
                 if aa == "-":
                     parsed_profile.alignment[i].append(("gap", aa))
                 elif aa == "X":
+                    parsed_profile.alignment[i].append(("black", aa))
+                elif aa == "|":
                     parsed_profile.alignment[i].append(("white", aa))
                 elif count[aa] > 1:
                     parsed_profile.alignment[i].append(("match", aa))
@@ -223,7 +225,9 @@ def _analyze_protein_profile(
             else:
                 conservatives = btc.CONSERVATIVES.get(first_sequence[x])
                 if aa == "X":
-                    parsed_profile.alignment[i].append(("white", aa))
+                    parsed_profile.alignment[i].append(("black", aa))
+                elif aa == "|":
+                    parsed_profile.alignment[i].append(("white", aa)) 
                 elif aa == first_sequence[x] and aa != "-" and consensus and i == number_of_sequences - 1:
                     parsed_profile.alignment[i].append(("match", aa))
                 elif aa == first_sequence[x] and aa != "-" and diff:       
@@ -262,7 +266,7 @@ def _draw_number_line(
 
     for offset, position in enumerate(range(position_start, min(position_start + wrap, char_count))):
         if alignment_ruler:
-            if alignment[position][1] == "X":
+            if alignment[position][1] == "|":
                 current_residue = 0
             if alignment[position][1] != "-":
                 if current_residue != 0 and current_residue % 10 == 0:
@@ -271,7 +275,7 @@ def _draw_number_line(
                     draw.text((x, padding + (line_num + 1) * line_height), "|", fill = btc.BLACK, font=font)
                 current_residue += 1
         else:
-            if alignment[position][1] == "X":
+            if alignment[position][1] == "|":
                 current_residue = 0
             if current_residue != 0 and current_residue % 10 == 0:
                 x = padding + name_width * char_width + offset * char_width

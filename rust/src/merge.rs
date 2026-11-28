@@ -1,4 +1,4 @@
-use crate::constants::{BLOSUMX,aa_index,Direction,Profile};
+use crate::constants::{BLOSUM_ANCHOR,aa_index,Direction,Profile};
 
 
 pub fn merge(left: &Profile, right: &Profile, molecule_type: &str, gap_open: f64, gap_extend: f64) -> Profile {
@@ -140,6 +140,8 @@ fn _msa_sigma_protein(
                 continue;
             } else if left_residue == '-' || right_residue == '-' {
                 score -= 8;
+            } else if left_residue == 'X' || right_residue == 'X' {
+                continue;
             } else {
                 let mut left_buf = [0u8; 4];
                 let mut right_buf = [0u8; 4];   
@@ -147,7 +149,7 @@ fn _msa_sigma_protein(
                 let left_aa = left_residue.encode_utf8(&mut left_buf);
                 let right_aa = right_residue.encode_utf8(&mut right_buf);
 
-                score += BLOSUMX[aa_index(left_aa)][aa_index(right_aa)];
+                score += BLOSUM_ANCHOR[aa_index(left_aa)][aa_index(right_aa)];
             }
         }
     }

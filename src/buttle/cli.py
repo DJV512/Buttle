@@ -1,5 +1,6 @@
 import argparse, sys
 lazy from pathlib import Path
+lazy from importlib.resources import files
 lazy from . import buttle_rust as btrust
 lazy from . import comparisons as btcomp
 lazy from . import constants as btc
@@ -8,8 +9,12 @@ lazy from . import pairwise as btpa
 lazy from . import renderers as btr
 lazy from . import sequences as bts
 lazy from . import validation as btv
+lazy from . import fasta as btf
+lazy from . import dialogs as btdi
 lazy from .models import alignments as btma
 lazy from .models import molecules as btmm
+lazy from .antibody import detect as btad
+lazy from .antibody import germline as btag
 
 
 def main():
@@ -204,8 +209,15 @@ def main():
         "--save",
         nargs="?",
         const=True,
-        metavar = "FILE",
-        help = "Save alignment to FILE, or choose a filename interactively."
+        metavar = "ALIGNED_IMAGE",
+        help = "Save alignment to ALIGNED_IMAGE, or choose a filename interactively."
+    )
+    parser_pairwise_dna.add_argument(
+        "--output",
+        nargs="?",
+        const=True,
+        metavar = "ALIGNED_FASTA",
+        help = "Save aligned file to ALIGNED_FASTA, or choose a filename interactively."
     )
     parser_pairwise_dna.add_argument(
         "--wrap",
@@ -268,8 +280,15 @@ def main():
         "--save",
         nargs="?",
         const=True,
-        metavar = "FILE",
-        help = "Save alignment to FILE, or choose a filename interactively."
+        metavar = "ALIGNED_IMAGE",
+        help = "Save alignment to ALIGNED_IMAGE, or choose a filename interactively."
+    )
+    parser_pairwise_protein.add_argument(
+        "--output",
+        nargs="?",
+        const=True,
+        metavar = "ALIGNED_FASTA",
+        help = "Save aligned file to ALIGNED_FASTA, or choose a filename interactively."
     )
     parser_pairwise_protein.add_argument(
         "--wrap",
@@ -339,8 +358,15 @@ def main():
         "--save",
         nargs="?",
         const=True,
-        metavar = "OUTPUT_FILE",
-        help = "Save alignment to FILE, or choose a filename interactively."
+        metavar = "ALIGNED_IMAGE",
+        help = "Save alignment to ALIGNED_IMAGE, or choose a filename interactively."
+    )
+    parser_msa.add_argument(
+        "--output",
+        nargs="?",
+        const=True,
+        metavar = "ALIGNED_FASTA",
+        help = "Save aligned file to ALIGNED_FASTA, or choose a filename interactively."
     )
     parser_msa.add_argument(
         "--backend",
@@ -392,6 +418,80 @@ def main():
     )
     parser_identity.set_defaults(func=cli_identity)
 
+
+    parser_detect = subparsers.add_parser(
+        "detect",
+        help = "Find an antibody heavy or light variable sequence in a given DNA sequence"
+    )
+    parser_detect.add_argument(
+        "input",
+        nargs = "?",
+        default = None,
+        metavar = "FASTA_FOLDER",
+        help = "Folder containing FASTA files. Opens a dialog if omitted. Provide --file to use an individual file as input."
+    )
+    parser_detect.add_argument(
+        "output",
+        nargs= "?",
+        default = None,
+        metavar = "OUTPUT_FILE",
+        help = "Output filename. Opens save dialog if omitted."
+    )
+    parser_detect.add_argument(
+        "--file",
+        action = "store_true",
+        help = "Process a single FASTA file instead of a folder."
+    )
+    parser_detect.add_argument(
+        "--backend",
+        choices=("rust","python"),
+        default="rust",
+        help = "Choose to use the Rust implementation (compiled, default) or Python."
+    )
+    parser_detect.set_defaults(func=cli_detect)
+
+
+    parser_germline = subparsers.add_parser(
+        "germline",
+        help = "Returns the most likely germline gene segment from a given antibody sequence"
+    )
+    parser_germline.add_argument(
+        "input",
+        metavar="SEQUENCE/FASTA",
+        help = "The antibody segment to assign to germline. A string, or FASTA file location if --file is also provided."
+    )
+    parser_germline.add_argument(
+        "species",
+        metavar="SPECIES",
+        choices = ("human", "mouse", "alpaca"),
+        help = "The species to search against."
+    )
+    parser_germline.add_argument(
+        "gene_segments",
+        nargs="*",
+        choices=("H", "K", "L", "HV", "HJ", "KV", "KJ", "LV", "LJ"),
+        default=["H", "K", "L"],
+        help = "The gene segment or segments to search against (default: H K L)."
+    )
+    parser_germline.add_argument(
+        "--file",
+        action="store_true",
+        help = "Supply this argument if you are giving a FASTA file location as input."
+    )
+    parser_germline.add_argument(
+        "--image",
+        nargs="?",
+        metavar="FILE",
+        const = True,
+        help = "Save a pairwise alignment image with the closest germline gene segment."
+    )
+    parser_germline.add_argument(
+        "--backend",
+        choices = ("rust", "python"),
+        default = "rust",
+        help = "Choose to use the Rust implementation (compiled, default) or Python."
+    )
+    parser_germline.set_defaults(func=cli_germline)
 
     args = parser.parse_args()
 
@@ -538,8 +638,8 @@ def cli_dna_align(args):
 
 
 def cli_protein_align(args):
-    protein1 = btmm.Protein("", args.seq1, allow_x=True)
-    protein2 = btmm.Protein("", args.seq2, allow_x=True)
+    protein1 = btmm.Protein("", args.seq1, allow_sep=True)
+    protein2 = btmm.Protein("", args.seq2, allow_sep=True)
 
     if args.backend == "rust":
         btv.check_alignment_size(len(protein1.sequence), len(protein2.sequence), backend="rust")
@@ -584,26 +684,196 @@ def cli_identity(args):
         print(key, f"{identities[key]:.3f}")
 
 
+def cli_detect(args):
+
+    # Check if the input folder or file was supplied.
+    # If not, open a dialog to provide the folder.
+    if args.input is None:
+        if args.file:
+            input_path = btdi.get_open_filename()
+            if not input_path:
+                print("Input file selection cancelled.")
+                return
+        else:
+            input_path = btdi.get_open_foldername()
+            if not input_path:
+                print("Input folder selection cancelled.")
+                return
+    else:
+        input_path = args.input
+
+    # Check if the output file was supplied.
+    # If not, open a dialog to provide the filename.
+    if args.output is None:
+        output_path = btdi.get_detect_save_filename()
+        if not output_path:
+            print("Output file selection cancelled")
+            return
+    else:
+        output_path = args.output
+
+    # Convert input path to a Path object and determine if file or folder.
+    # If folder, compile FASTA files within into a list.
+    input_path = Path(input_path)
+
+    if input_path.is_dir():
+        fasta_files = [f for f in input_path.iterdir() if f.is_file() and f.suffix.lower() in {".fasta", ".fa", ".fna", ".seq", ".txt"}]
+    else:
+        fasta_files = [input_path]
+
+    # Prevent the output file from being processed as input.
+    output_path = Path(output_path).resolve()
+    if input_path.is_dir():
+        fasta_files = [file for file in fasta_files if file.resolve() != output_path]
+    elif input_path.resolve() == output_path:
+        raise ValueError(f"Output file cannot also be the input file: {output_path}")
+    if not fasta_files:
+        raise ValueError("No input FASTA files found.")
+    
+    # Pre-load antibody reference profiles.
+    reference_dir = files("buttle").joinpath("data", "antibody_profiles")
+    references = {
+        "heavy": btma.Profile.from_json(reference_dir / "heavy_reference.json"),
+        "kappa": btma.Profile.from_json(reference_dir /  "kappa_reference.json"),
+        "lambda": btma.Profile.from_json(reference_dir / "lambda_reference.json"),
+    }
+
+    # Open the output file, process the FASTA files, and write relevant output
+    with open(output_path, "w") as f:
+
+        # Go through each file in the list of FASTA files
+        for file in fasta_files:
+            results = {}
+            peptides = btf.prepare_sanger_fasta(str(file))
+            for peptide in peptides:
+                for chain in references:
+                    score, sequence = btad.align_to_profile(references[chain], peptide, args.backend)
+                    if score > 0:
+                        if peptide.name not in results:
+                            results[peptide.name] = {}
+
+                        results[peptide.name][chain] = {
+                            "score": score,
+                            "sequence": sequence
+                        }
+
+            # Write the best scores for each peptide to the output file
+            for peptide_name, chains in results.items():
+                best_chain = max(chains, key=lambda chain: chains[chain]["score"])
+                best_result = chains[best_chain]
+                best_score = best_result["score"]
+                best_sequence = best_result["sequence"]
+
+                f.write(f"File: {file.name}\n")
+                f.write(f"Peptide: {peptide_name}\n")
+                f.write(f"Chain: {best_chain}\n")
+                f.write(f"Score: {best_score:.2f}\n")
+                f.write(f"Sequence: {best_sequence}\n")
+                if best_sequence == btc.MYELOMA_FRAMESHIFTED_KAPPA:
+                    f.write("Warning: Myeloma Frameshifted Kappa\n")
+                f.write("\n")
+
+
+def cli_germline(args):
+    chain_segments = {
+        "H": ("HV", "HJ"),
+        "K": ("KV", "KJ"),
+        "L": ("LV", "LJ"),
+    }
+    final_segments = set()
+    for segment in args.gene_segments:
+        if segment not in chain_segments:
+            final_segments.add(segment)
+        else:
+            for sub_segment in chain_segments[segment]:
+                final_segments.add(sub_segment)
+    final_segments = sorted(final_segments, key=lambda segment: (segment[0], segment[1] == "J"))
+
+    if args.species == "alpaca":
+        final_segments = [segment for segment in final_segments if segment.startswith("H")]
+
+    if args.image:
+        chains = {segment[0] for segment in final_segments}
+        if len(chains) != 1:
+            raise ValueError("Image output requires segments from one chain: H, K, or L.")
+
+    # Parse the input as a file or string, depending on the --file flag
+    if args.file:
+        molecule = btf.parse_fasta(args.input)
+    else:
+        molecule = btf.parse_fasta(f">input\n{args.input}")
+
+    if len(molecule) != 1:
+        raise ValueError("Please provide only one sequence to check.")
+    else:
+        molecule = molecule[0]
+
+
+    results_dict = btag.assign_germline(molecule, args.species, final_segments, args.backend)
+
+    for segment in results_dict:
+        print(f"{"Germline gene":<20}{"percent_identity":>18}{"identities":>14}")
+        print("-" * 52)
+        for name, data in results_dict[segment]:
+            print(
+                f"{name.split("|")[1]:<20}"
+                f"{data["percent_identity"]:>17.2f}%"
+                f"{data["identities"]:>14}"
+            )
+        print()
+        print()
+
+    if args.image is True:
+        args.save = btdi.get_image_save_filename()
+    elif isinstance(args.image, str):
+        args.save = args.image
+    else:
+        args.save = None
+
+    if args.save:
+        selected_hits = [results_dict[segment][0] for segment in final_segments]
+
+        germline_sequence = "".join(hit["germ_seq"] for name, hit in selected_hits)
+        germline_name = "_".join(name.split("|")[1] for name, hit in selected_hits)
+
+        if isinstance(molecule, btmm.DNA):
+            germline = btmm.DNA(germline_name, germline_sequence, allow_n=True)
+            molecule_type = "dna"
+        else:
+            germline = btmm.Protein(germline_name, germline_sequence)
+            molecule_type = "protein"
+
+        align1, align2 = btpa.pairwise_align(germline, molecule)
+
+        final_profile = btma.Profile(name=[germline_name, "Query"], alignment=[align1, align2], molecule_type=molecule_type)
+
+        args.diff = True
+        args.wrap = 300
+        args.real_ruler = None
+        args.output = False
+        _output_alignment(final_profile, args, consensus=False)
+    
+
+
 def _output_alignment(profile:btma.Profile, args, consensus:bool):
     if args.save:
         filename = args.save
 
         # If no filename provided, use dialog window to choose location and filename.
         if filename is True:
-            from . import dialogs as btdi
-            filename = btdi.get_save_filename()
+            filename = btdi.get_image_save_filename()
         if not filename:
-            print("Save cancelled.")
+            print("Aligned image save cancelled.")
             return
 
         # Determine the requested image format
         suffix = Path(filename).suffix.lower()
         if suffix == ".png":
             scale = 1
-        elif suffix in {".tif", ".tiff"}:
+        elif suffix in [".tif", ".tiff"]:
             scale = 4
         else:
-            raise ValueError(f"Unsupported image format {suffix}")
+            raise ValueError(f"Unsupported image format {suffix}.")
 
         # Render the alignment properly, then save it as an image
         image = btr.render_alignment_image(profile, scale, wrap=args.wrap, start=args.real_ruler, consensus=consensus, diff=args.diff)
@@ -613,6 +883,25 @@ def _output_alignment(profile:btma.Profile, args, consensus:bool):
 
         # Terminal output
         btr.print_alignment(profile, consensus=consensus, diff=args.diff)
+
+    if args.output:
+        filename = args.output
+
+        # If no filename provided, use dialog window to choose location and filename.
+        if filename is True:
+            filename = btdi.get_text_save_filename()
+        if not filename:
+            print("Aligned FASTA save cancelled.")
+            return
+
+        # Validate the request file type
+        suffix = Path(filename).suffix.lower()
+        if suffix not in [".txt", ".fasta"]:
+            raise ValueError(f"Unsupported fasta format {suffix}.")
+
+        # Output the aligned FASTA
+        btf.save_fasta_file_from_aligned_profile(profile, filename)
+
 
 
 def _positive_int(value:str):

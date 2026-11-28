@@ -178,3 +178,12 @@ def test_msa_rust_vs_python_dna_hypothesis(seq1, seq2, seq3, seq4, seq5, seq6):
 
     assert python_profile == rust_profile
 
+
+def test_msa_rejects_duplicate_names():
+    sequences = [
+        btmm.Protein(name="duplicate", sequence="ACDEFG"),
+        btmm.Protein(name="duplicate", sequence="ACDEFG"),
+    ]
+
+    with pytest.raises(ValueError, match="Every sequence name must be unique"):
+        btmsa.msa(sequences)

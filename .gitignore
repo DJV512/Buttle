@@ -9,6 +9,8 @@ htmlcov/
 .hypothesis/
 dist/
 /rust/target/
+/Ideas.md
+IMGT_License.png
 
 #Compiled extensions
 *.so

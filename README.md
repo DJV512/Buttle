@@ -33,12 +33,18 @@ Buttle is currently under active development.
 - Multiple sequence alignment (MSA) from FASTA files or FASTA-formatted strings
     - Rust backend by default, with a Python backend available
 
+### Antibody tools
+- Detect an antibody sequence, if present, in a Sanger DNA read
+- Determine the inferred germline V and/or J gene for an antibody heavy or light chain
+    - Supports human, mouse, and alpaca
+
 
 ### Rendering
 - Print alignments in the terminal (when no `--save` argument provided)
 - Generate publication-quality PNG and TIFF alignment images
     - Pairwise DNA and Protein alignments
     - Multiple DNA and Protein sequence alignments
+    - Antibody and germline alignments
     - Alignment row length can be tuned with `--wrap`
     - Argument `--real-ruler` displays residue number based on the first sequence, skipping gaps
         - Optionally add a number at which the ruler numbering will start (defaults to 1)
@@ -72,7 +78,7 @@ Once installed, run:
 buttle --help
 ```
 
-### Using Buttle in Python
+## Using Buttle in Python
 
 
 To add Buttle to an existing Python project:
@@ -98,12 +104,16 @@ output = sequences.find_position(sequence, search_string)
 For convenience, commonly used classes and functions are also exposed at the package's top level:
 ```python
 from buttle import find_position
+from buttle import Protein
 
 # Call functions directly without referencing their modules
 output = find_position(sequence, search_string)
+
+# Construct objects directly
+protein = Protein(name="example", sequence="QSWERMLKQSPIYTR")
 ```
 
-### Building from source
+## Building from source
 
 Prebuilt wheels include the compiled Rust extension, so Rust and Cargo are not required for normal installation on supported platforms.
 To build Buttle from source, you'll need Python 3.15+, Rust/Cargo, and a compatible build environment. The Rust toolchain (the Rust compiler and Cargo build system) can be installed from https://rustup.rs.
@@ -162,6 +172,18 @@ After installation:
 buttle -h
 ```
 
+## Development
+
+### Rebuilding the Rust extension
+
+After modifying Rust source code, rebuild and reinstall Buttle
+from the repository root:
+
+    uv tool install --reinstall -e .
+
+This recompiles the Rust extension and updates the globally
+installed `buttle` command.
+
 ## Usage
 
 Buttle provides a command-line interface:
@@ -178,18 +200,6 @@ For help with an individual command:
 ```bash
 buttle msa -h
 ```
-
-## Development
-
-### Rebuilding the Rust extension
-
-After modifying Rust source code, rebuild and reinstall Buttle
-from the repository root:
-
-    uv tool install --reinstall -e .
-
-This recompiles the Rust extension and updates the globally
-installed `buttle` command.
 
 ## Examples
 
@@ -230,7 +240,7 @@ $ buttle dna_align atctcatgcgtcgtacgtacgt tgcatgcgtacgtagtcgatgtc --diff
 ![Pairwise DNA Alignment](https://raw.githubusercontent.com/DJV512/Buttle/main/docs/images/dna_pairwise_align.png)
 
 #### Multiple Sequence Alignment
-Buttle implements a custom progressive multiple sequence alignment algorithm using an average-linkage guide tree with tunable affine gap open and extension penalties. For Proteins, Buttle uses BLOSUM62-based scoring. Optional "X" residues can be used as alignment anchors. For DNA, Buttle uses fixed base match and mismatch scoring. Computationally intensive operations are accelerated using a Rust extension.
+Buttle implements a custom progressive multiple sequence alignment algorithm using an average-linkage guide tree with tunable affine gap open and extension penalties. For Proteins, Buttle uses BLOSUM62-based scoring. Optionally, "|" can be used as an alignment anchor. For DNA, Buttle uses fixed base match and mismatch scoring. Computationally intensive operations are accelerated using a Rust extension.
 
 
 ```console
@@ -256,6 +266,38 @@ root
 │   └── Synthetic_Gamma
 └── Synthetic_Epsilon
 ```
+
+#### Antibody Sequence Detection
+Sanger DNA Sequence reads of a suspected antibody sequence (heavy or light) can be automatically detected. Input a folder with many Sanger files, or a single Sanger file. The DNA will be translated in all six frames and matched against a pre-compiled Profile of Heavy, Kappa, or Lambda antibody sequences. If an antibody sequence is present, it will be reported in an output file.
+
+```bash
+$ buttle detect FOLDER output.txt
+```
+
+#### Inferred Antibody Germline
+A given antibody heavy or light sequence will be matched against all relevant germlines, and the top five matches will be reported. Supports V and J genes from human, mouse, and alpaca. Note: only supply the Variable region, with no C-terminal tags or constant region.
+
+```bash
+$ buttle germline QVQ.... human H
+
+Germline gene         percent_identity    identities
+----------------------------------------------------
+IGHV1-69*04                     98.98%            97
+IGHV1-69*09                     98.98%            97
+IGHV1-69*02                     97.96%            96
+IGHV1-69*10                     97.96%            96
+IGHV1-69*20                     97.96%            96
+
+
+Germline gene         percent_identity    identities
+----------------------------------------------------
+IGHJ5*02                        93.75%            15
+IGHJ5*01                        87.50%            14
+IGHJ5*03                        87.50%            14
+IGHJ5*04                        87.50%            14
+IGHJ4*01                        86.67%            13
+```
+
 
 #### Rust vs Python
 The computationally intensive sequence alignment algorithms in Buttle were originally implemented in Python and subsequently ported to Rust to improve performance.
